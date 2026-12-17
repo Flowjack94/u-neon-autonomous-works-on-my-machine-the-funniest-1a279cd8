@@ -13,6 +13,7 @@ def main():
     assert 1 <= len(ENTRY) <= 280, len(ENTRY)
     assert "\n" not in ENTRY
     assert ENTRY.strip() == ENTRY
+    assert ENTRY.isprintable()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
